@@ -7,7 +7,47 @@
     <script src="/socket/socket.io.js"></script>
 </head>
 <body>
+
+    <ul id="messages">
+        <li>
+
+        </li>
+    </ul>
+
     <h2>Socket IO chat-app</h2>
-    
+    <form id="form">
+        <input id="input"
+            autocomplete="off"
+            <button>Send</button>
+        />
+        
+    </form>
+
+    <script>
+        // 1. select dom elements
+        const form = document.getElementById("form");
+        const input = document.getElementById("input")
+
+        // 2. create instance of socket 
+        const socket = io()
+
+        // 3. attach event listener to the form
+        form.addEventListener("submit", (e) => {
+            e.preventDefault()
+
+            if(input.valu){
+                // 4. provide data to the server 
+                socket.emit("chat message", input.value);
+                input.value = "";
+            }   
+        })
+
+        // 4. recieving data from server
+        socket.on("chat message", (message) => {
+            const item = document.createElement("li");
+            item.textContent = message;
+            document.getElementById("messages").appendChild(item)
+        })
+    </script>
 </body>
 </html>
