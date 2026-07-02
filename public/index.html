@@ -18,8 +18,8 @@
     <form id="form">
         <input id="input"
             autocomplete="off"
-            <button>Send</button>
         />
+        <button>Send</button>
         
     </form>
 
@@ -35,7 +35,7 @@
         form.addEventListener("submit", (e) => {
             e.preventDefault()
 
-            if(input.valu){
+            if(input.value){
                 // 4. provide data to the server 
                 socket.emit("chat message", input.value);
                 input.value = "";
